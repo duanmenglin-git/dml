@@ -550,7 +550,70 @@ section { padding:88px 0; position:relative; z-index:1; }
 .skill-tag.hi { background:rgba(255,107,53,0.1); border-color:rgba(255,107,53,0.3); color:var(--orange); }
 
 /* ── EDUCATION ── */
-#education { background: var(--bg); }
+#portfolio { background: var(--bg); }
+.pf-gallery { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:24px; }
+.pf-shot {
+  background: var(--card);
+  border-radius: var(--radius2);
+  overflow:hidden;
+  box-shadow: var(--shadow2);
+  border: 2px solid rgba(0,0,0,0.05);
+  cursor: zoom-in;
+  transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+}
+.pf-shot:hover { transform:translateY(-4px); box-shadow:var(--shadow); border-color:rgba(79,110,247,0.25); }
+.pf-shot img { width:100%; display:block; aspect-ratio:16/10; object-fit:cover; object-position:top; }
+.pf-shot-cap {
+  padding:12px 16px;
+  font-size:12.5px; font-weight:800; color:var(--dark);
+  display:flex; align-items:baseline; gap:8px; flex-wrap:wrap;
+}
+.pf-shot-cap em { font-style:normal; font-weight:600; font-size:11.5px; color:var(--text2); }
+.pf-lightbox {
+  position:fixed; inset:0; background:rgba(20,20,30,0.88); z-index:999;
+  display:none; align-items:center; justify-content:center;
+  padding:32px; cursor:zoom-out;
+}
+.pf-lightbox.show { display:flex; }
+.pf-lightbox img { max-width:100%; max-height:100%; border-radius:14px; box-shadow:0 20px 60px rgba(0,0,0,0.5); }
+.pf-tabs { display:flex; gap:14px; margin-bottom:28px; flex-wrap:wrap; }
+.pf-tab {
+  flex:1; min-width:240px;
+  display:flex; align-items:center; gap:14px;
+  background:var(--card);
+  border:2px solid rgba(0,0,0,0.06);
+  border-radius:var(--radius2);
+  padding:16px 22px;
+  cursor:pointer;
+  box-shadow:var(--shadow2);
+  transition: transform .25s ease, box-shadow .25s ease, background .25s ease, border-color .25s ease;
+}
+.pf-tab:hover { transform:translateY(-3px); box-shadow:var(--shadow); }
+.pf-tab-emoji {
+  width:46px; height:46px; border-radius:13px; flex-shrink:0;
+  display:flex; align-items:center; justify-content:center;
+  font-size:23px; background:rgba(0,0,0,0.045);
+  transition: background .25s ease;
+}
+.pf-tab-name { font-size:14.5px; font-weight:900; color:var(--dark); transition:color .25s ease; }
+.pf-tab-desc { font-size:11.5px; font-weight:600; color:var(--text2); margin-top:3px; transition:color .25s ease; }
+.pf-tab-check { margin-left:auto; font-size:18px; opacity:0; transform:scale(.5); transition:opacity .25s ease, transform .25s ease; }
+.pf-tab.active { border-color:transparent; }
+.pf-tab.active.pf-tab-blue { background:linear-gradient(135deg,#4F6EF7,#7C5CFC); }
+.pf-tab.active.pf-tab-navy { background:linear-gradient(135deg,#1B3A6B,#3B6BB5); }
+.pf-tab.active.pf-tab-indigo { background:linear-gradient(135deg,#2E2A80,#5B54D6); }
+.pf-tab.active.pf-tab-cyan { background:linear-gradient(135deg,#0891B2,#34C8E8); }
+.pf-tab.active .pf-tab-emoji { background:rgba(255,255,255,0.22); }
+.pf-tab.active .pf-tab-name { color:#fff; }
+.pf-tab.active .pf-tab-desc { color:rgba(255,255,255,0.8); }
+.pf-tab.active .pf-tab-check { opacity:1; transform:scale(1); }
+.pf-panel { display:none; animation: panelIn .35s ease; }
+.pf-panel.active { display:block; }
+.pf-gallery.pf-3col { grid-template-columns:repeat(3,1fr); }
+.pf-gallery.pf-3col .pf-shot img { aspect-ratio:3/4; }
+.pf-gallery.pf-tall .pf-shot img { aspect-ratio:9/16; }
+@media (max-width: 768px) { .pf-gallery, .pf-gallery.pf-3col { grid-template-columns:1fr; } }
+#education { background: var(--bg2); }
 .edu-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; margin-bottom:32px; }
 .edu-card {
   background: var(--card);
@@ -700,6 +763,7 @@ footer {
     <li><a href="#advantages">💡 优势</a></li>
     <li><a href="#experience">🚀 经历</a></li>
     <li><a href="#skills">⚡ 技能</a></li>
+    <li><a href="#portfolio">🎨 作品集</a></li>
     <li><a href="#education">🎓 教育</a></li>
   </ul>
   <div class="nav-badge">🟢 求职中</div>
@@ -759,7 +823,7 @@ footer {
         <div class="avatar-name">段孟林</div>
         <div class="avatar-role">AI Product Manager</div>
         <div class="avatar-items">
-          <div class="avatar-item"><span>🏢</span><span>苹果 / 京东科技 / 中关村银行</span></div>
+          <div class="avatar-item"><span>🏢</span><span>苹果 / 京东科技 / 邮储银行 / 中关村银行</span></div>
           <div class="avatar-item"><span>📍</span><span>北京 · 全职求职中</span></div>
           <div class="avatar-item"><span>📱</span><span>158-1109-6885</span></div>
           <div class="avatar-item"><span>✉️</span><span>duanmenglinnefu@gmail.com</span></div>
@@ -842,15 +906,23 @@ footer {
           <div class="tl-dot"></div>
           <div class="tl-card">
             <div class="tl-company">🛒 京东科技控股</div>
-            <div class="tl-period">📅 2021.07 — 2024.09</div>
+            <div class="tl-period">📅 2022.01 — 2024.09</div>
             <div class="tl-role">📦 产品经理</div>
           </div>
         </div>
         <div class="tl-item" data-exp="2">
           <div class="tl-dot"></div>
           <div class="tl-card">
+            <div class="tl-company">📮 中国邮政储蓄银行</div>
+            <div class="tl-period">📅 2020.10 — 2022.01</div>
+            <div class="tl-role">🏦 产品经理</div>
+          </div>
+        </div>
+        <div class="tl-item" data-exp="3">
+          <div class="tl-dot"></div>
+          <div class="tl-card">
             <div class="tl-company">🏦 北京中关村银行</div>
-            <div class="tl-period">📅 2018.03 — 2020.09</div>
+            <div class="tl-period">📅 2018.03 — 2020.10</div>
             <div class="tl-role">💻 Java开发工程师</div>
           </div>
         </div>
@@ -949,7 +1021,7 @@ footer {
           <div class="exp-header" style="background:linear-gradient(135deg,#E8382B,#FF6B35)">
             <div class="exp-header-company">🛒 京东科技控股股份有限公司</div>
             <div class="exp-header-meta">
-              <span>📅 2021.07 — 2024.09</span>
+              <span>📅 2022.01 — 2024.09</span>
               <span>📦 产品经理</span>
               <span>📍 北京</span>
             </div>
@@ -1058,12 +1130,63 @@ footer {
           </div>
         </div>
 
-        <!-- ZGC Bank -->
+        <!-- PSBC -->
         <div class="exp-detail" id="exp-2">
+          <div class="exp-header" style="background:linear-gradient(135deg,#00805A,#6BCB77)">
+            <div class="exp-header-company">📮 中国邮政储蓄银行股份有限公司</div>
+            <div class="exp-header-meta">
+              <span>📅 2020.10 — 2022.01</span>
+              <span>🏦 产品经理</span>
+              <span>📍 北京</span>
+            </div>
+          </div>
+          <div class="exp-highlights">
+            <div class="exp-highlight"><span class="exp-highlight-icon">✅</span>负责银行项目需求全流程管理：基于招标文件、合同信息及解决方案规划梳理需求清单，确保需求完整性与准确性。</div>
+            <div class="exp-highlight"><span class="exp-highlight-icon">✅</span>主导需求调研、分析与设计，输出项目功能架构与高保真原型，组织需求评审确认最终方案。</div>
+            <div class="exp-highlight"><span class="exp-highlight-icon">✅</span>全程跟踪需求实现进度，协调UI、研发、测试等跨职能团队，保障项目按时高质量交付，提升客户满意度。</div>
+          </div>
+          <div class="proj-section-label"><span>🗂️ 项目详情（点击展开）</span></div>
+          <div class="proj-cards-list">
+            <div class="proj-card" onclick="toggleProj(this)">
+              <div class="proj-card-head">
+                <div class="proj-card-emoji" style="background:rgba(107,203,119,0.1)">📮</div>
+                <div class="proj-card-info">
+                  <div class="proj-card-title">邮储银行项目需求全生命周期管理</div>
+                  <div class="proj-card-tags">
+                    <span class="proj-card-tag" style="background:rgba(107,203,119,0.1);color:var(--green)">银行金融</span>
+                    <span class="proj-card-tag" style="background:rgba(78,205,196,0.1);color:var(--blue)">需求管理</span>
+                  </div>
+                </div>
+                <div class="proj-card-arrow">⌄</div>
+              </div>
+              <div class="proj-body">
+                <div class="proj-bg">负责邮储银行项目从需求定义、设计到实施的全生命周期管理：根据招标文件、合同信息及解决方案产品规划梳理需求清单，经调研、分析、设计、评审到跟踪落地，形成完整的需求管理闭环，提高项目交付质量与客户满意度。</div>
+                <div class="proj-metrics">
+                  <div class="proj-metric"><div class="proj-metric-n">5步</div><div class="proj-metric-l">需求管理闭环</div></div>
+                  <div class="proj-metric"><div class="proj-metric-n">全周期</div><div class="proj-metric-l">项目交付管理</div></div>
+                  <div class="proj-metric"><div class="proj-metric-n">多团队</div><div class="proj-metric-l">跨职能协作</div></div>
+                  <div class="proj-metric"><div class="proj-metric-n">2种</div><div class="proj-metric-l">数据库技术支持</div></div>
+                </div>
+                <div class="proj-modules-grid">
+                  <div class="proj-module"><div class="proj-module-title">📋 需求定义与调研</div><div class="proj-module-text">基于招标文件与合同梳理需求清单，制定调研计划组织需求调研，输出详细调研报告并确认需求内容。</div></div>
+                  <div class="proj-module"><div class="proj-module-title">🧩 需求分析与架构</div><div class="proj-module-text">基于需求清单与调研报告全面分析，梳理实现思路，输出项目功能架构，确保合理性、可行性与业务逻辑完整。</div></div>
+                  <div class="proj-module"><div class="proj-module-title">🎨 高保真原型设计</div><div class="proj-module-text">细化功能架构，定义目标、实现逻辑与约束条件，设计高保真原型与交互流程，组织需求评审确认最终方案。</div></div>
+                  <div class="proj-module"><div class="proj-module-title">🚀 需求跟踪与交付</div><div class="proj-module-text">协调UI、研发、测试全程跟踪实现进度，向客户汇报并收集反馈持续优化，确保高质量按时发布。</div></div>
+                </div>
+                <div class="proj-tech">
+                  <span class="proj-tech-tag">Axure</span><span class="proj-tech-tag">XMind</span><span class="proj-tech-tag">Visio</span><span class="proj-tech-tag">Java</span><span class="proj-tech-tag">Python</span><span class="proj-tech-tag">Oracle</span><span class="proj-tech-tag">MySQL</span><span class="proj-tech-tag">PRD</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ZGC Bank -->
+        <div class="exp-detail" id="exp-3">
           <div class="exp-header" style="background:linear-gradient(135deg,#1A73E8,#4ECDC4)">
             <div class="exp-header-company">🏦 北京中关村银行股份有限公司</div>
             <div class="exp-header-meta">
-              <span>📅 2018.03 — 2020.09</span>
+              <span>📅 2018.03 — 2020.10</span>
               <span>💻 Java开发工程师</span>
               <span>📍 北京</span>
             </div>
@@ -1182,6 +1305,491 @@ footer {
   </div>
 </section>
 
+<!-- PORTFOLIO -->
+<section id="portfolio">
+  <div class="container">
+    <div class="reveal">
+      <div class="sec-label">🎨 个人作品</div>
+      <div class="sec-title">我的作品集</div>
+      <div class="sec-sub">四款独立设计开发的个人作品，点击作品标签一键切换 👇</div>
+    </div>
+    <div class="sec-icon-row reveal" style="margin-bottom:24px">
+      <div class="sec-icon-chip">🔍</div>
+      <div class="sec-icon-chip">📚</div>
+      <div class="sec-icon-chip">📖</div>
+      <div class="sec-icon-chip">👥</div>
+      <div class="sec-icon-chip">✍️</div>
+      <div class="sec-icon-chip">🎤</div>
+      <div class="sec-icon-chip">👗</div>
+      <div class="sec-icon-chip">🐟</div>
+    </div>
+    <div class="pf-tabs reveal">
+      <div class="pf-tab pf-tab-blue active" onclick="switchWork(this,'pf-panel-0')">
+        <div class="pf-tab-emoji">📚</div>
+        <div>
+          <div class="pf-tab-name">Mindarion</div>
+          <div class="pf-tab-desc">🔬 AI 学术科研平台 · mindarion.com</div>
+        </div>
+        <div class="pf-tab-check">✅</div>
+      </div>
+      <div class="pf-tab pf-tab-navy" onclick="switchWork(this,'pf-panel-1')">
+        <div class="pf-tab-emoji">🎤</div>
+        <div>
+          <div class="pf-tab-name">TOEFL 口语模考</div>
+          <div class="pf-tab-desc">🎓 AI 教育产品 · toefl.jerryz.com.cn</div>
+        </div>
+        <div class="pf-tab-check">✅</div>
+      </div>
+      <div class="pf-tab pf-tab-indigo" onclick="switchWork(this,'pf-panel-2')">
+        <div class="pf-tab-emoji">👗</div>
+        <div>
+          <div class="pf-tab-name">Muse 虚拟穿搭</div>
+          <div class="pf-tab-desc">✨ AIGC 试穿 · AI 造型师 App</div>
+        </div>
+        <div class="pf-tab-check">✅</div>
+      </div>
+      <div class="pf-tab pf-tab-cyan" onclick="switchWork(this,'pf-panel-3')">
+        <div class="pf-tab-emoji">🐟</div>
+        <div>
+          <div class="pf-tab-name">萌宠养成待办</div>
+          <div class="pf-tab-desc">🎮 游戏化任务管理 App</div>
+        </div>
+        <div class="pf-tab-check">✅</div>
+      </div>
+    </div>
+
+    <div class="reveal">
+        <!-- Mindarion -->
+        <div class="pf-panel active" id="pf-panel-0">
+          <div class="exp-header" style="background:linear-gradient(135deg,#4F6EF7,#7C5CFC)">
+        <div class="exp-header-company">📚 Mindarion · AI 学术科研平台</div>
+        <div class="exp-header-meta">
+          <span>🌐 mindarion.com</span>
+          <span>🧑‍💻 独立设计 · 独立开发</span>
+          <span>🚀 已上线运营</span>
+        </div>
+      </div>
+      <div class="exp-highlights">
+        <div class="exp-highlight"><span class="exp-highlight-icon">✅</span>从产品定位、交互设计到开发上线全程独立完成：聚合 CrossRef、arXiv 等全球学术数据库，免注册即可即时检索数百万篇学术论文。</div>
+        <div class="exp-highlight"><span class="exp-highlight-icon">✅</span>覆盖科研工作全流程：Search 检索 → Explore 发现 → Library 管理 → Reading 阅读批注 → Groups 协作 → Writing 写作，六大模块一站式闭环。</div>
+        <div class="exp-highlight"><span class="exp-highlight-icon">✅</span>把 AI 产品经理的方法论落在自己的产品上：热度趋势榜单、论文评分、内容关联（Connections），让论文发现与知识管理更智能。</div>
+      </div>
+      <div class="proj-section-label"><span>🖼️ 产品界面展示（点击图片放大）</span></div>
+      <div class="pf-gallery">
+        <div class="pf-shot" onclick="openLightbox(this)">
+          <img src="images/mindarion-home.jpg" alt="Mindarion 平台首页" loading="lazy">
+          <div class="pf-shot-cap">🏠 平台首页<em>免注册即时检索 · Instant Search / Integrated Reader / Collaborative Research 三大核心能力</em></div>
+        </div>
+        <div class="pf-shot" onclick="openLightbox(this)">
+          <img src="images/mindarion-search.jpg" alt="Mindarion 全球学术检索" loading="lazy">
+          <div class="pf-shot-cap">🔍 全球学术检索<em>聚合多学术数据源 · 发表日期筛选 · 相关性排序 · 一键加入文献库</em></div>
+        </div>
+        <div class="pf-shot" onclick="openLightbox(this)">
+          <img src="images/mindarion-explore.jpg" alt="Mindarion Explore 热度榜单" loading="lazy">
+          <div class="pf-shot-cap">📈 Explore 热度榜单<em>论文热度排名与趋势评分 · 顶会顶刊前沿研究一站发现</em></div>
+        </div>
+        <div class="pf-shot" onclick="openLightbox(this)">
+          <img src="images/mindarion-library.jpg" alt="Mindarion Library 文献库" loading="lazy">
+          <div class="pf-shot-cap">📚 Library 文献库<em>文件夹 + Library Spaces + Connections · PDF 上传 · 条目级笔记管理</em></div>
+        </div>
+      </div>
+      <div class="proj-section-label"><span>🗂️ 功能详情（点击展开）</span></div>
+      <div class="proj-cards-list">
+        <!-- Feature 1: Search & Explore -->
+        <div class="proj-card" onclick="toggleProj(this)">
+          <div class="proj-card-head">
+            <div class="proj-card-emoji" style="background:rgba(79,110,247,0.1)">🔍</div>
+            <div class="proj-card-info">
+              <div class="proj-card-title">全球学术检索与热点发现（Search · Explore）</div>
+              <div class="proj-card-tags">
+                <span class="proj-card-tag" style="background:rgba(79,110,247,0.1);color:var(--blue2)">学术搜索</span>
+                <span class="proj-card-tag" style="background:rgba(255,107,53,0.1);color:var(--orange)">热度榜单</span>
+              </div>
+            </div>
+            <div class="proj-card-arrow">⌄</div>
+          </div>
+          <div class="proj-body">
+            <div class="proj-bg">聚合 CrossRef、arXiv 等全球学术数据源，免注册即可检索数百万篇论文；Explore 页以热度榜单与趋势评分帮助研究者第一时间发现 SIGCOMM、Nature Machine Intelligence 等顶会顶刊的前沿研究。</div>
+            <div class="proj-metrics">
+              <div class="proj-metric"><div class="proj-metric-n">数百万</div><div class="proj-metric-l">论文即时可检索</div></div>
+              <div class="proj-metric"><div class="proj-metric-n">0注册</div><div class="proj-metric-l">即搜即用</div></div>
+              <div class="proj-metric"><div class="proj-metric-n">多源</div><div class="proj-metric-l">学术数据库聚合</div></div>
+              <div class="proj-metric"><div class="proj-metric-n">热度榜</div><div class="proj-metric-l">趋势论文发现</div></div>
+            </div>
+            <div class="proj-modules-grid">
+              <div class="proj-module"><div class="proj-module-title">🌐 全球数据库聚合检索</div><div class="proj-module-text">关键词检索 + 发表日期范围筛选 + 热门搜索标签，支持相关性排序，一次搜索覆盖多个学术数据源。</div></div>
+              <div class="proj-module"><div class="proj-module-title">📈 Explore 热度榜单</div><div class="proj-module-text">论文热度排名与趋势评分，标注来源期刊/会议与发表年份，帮助研究者快速捕捉领域热点。</div></div>
+              <div class="proj-module"><div class="proj-module-title">📄 结构化结果卡片</div><div class="proj-module-text">作者、年份、来源、摘要一目了然，Add to Library / View Details 一键操作，摘要支持展开收起。</div></div>
+              <div class="proj-module"><div class="proj-module-title">🏷️ 学科标签体系</div><div class="proj-module-text">论文自动归类 Computer Science、Engineering 等学科标签，检索结果支持多维过滤。</div></div>
+            </div>
+            <div class="proj-tech">
+              <span class="proj-tech-tag">CrossRef</span><span class="proj-tech-tag">arXiv</span><span class="proj-tech-tag">聚合检索</span><span class="proj-tech-tag">相关性排序</span><span class="proj-tech-tag">热度算法</span>
+            </div>
+          </div>
+        </div>
+        <!-- Feature 2: Library & Reading -->
+        <div class="proj-card" onclick="toggleProj(this)">
+          <div class="proj-card-head">
+            <div class="proj-card-emoji" style="background:rgba(107,203,119,0.1)">📚</div>
+            <div class="proj-card-info">
+              <div class="proj-card-title">文献库与沉浸式阅读（Library · Reading）</div>
+              <div class="proj-card-tags">
+                <span class="proj-card-tag" style="background:rgba(107,203,119,0.1);color:var(--green)">知识管理</span>
+                <span class="proj-card-tag" style="background:rgba(78,205,196,0.1);color:var(--blue)">PDF阅读器</span>
+              </div>
+            </div>
+            <div class="proj-card-arrow">⌄</div>
+          </div>
+          <div class="proj-body">
+            <div class="proj-bg">个人科研资料中枢：文件夹管理论文、Library Spaces 组织专题合集、Connections 建立内容间的知识关联；内置 PDF 阅读器支持缩放、搜索、批注、高亮与协作笔记，从收藏到精读一站完成。</div>
+            <div class="proj-metrics">
+              <div class="proj-metric"><div class="proj-metric-n">4类</div><div class="proj-metric-l">内容资产统一管理</div></div>
+              <div class="proj-metric"><div class="proj-metric-n">5+</div><div class="proj-metric-l">阅读器核心能力</div></div>
+              <div class="proj-metric"><div class="proj-metric-n">2种</div><div class="proj-metric-l">网格/列表双视图</div></div>
+              <div class="proj-metric"><div class="proj-metric-n">1键</div><div class="proj-metric-l">PDF上传即读</div></div>
+            </div>
+            <div class="proj-modules-grid">
+              <div class="proj-module"><div class="proj-module-title">🗂️ 文献库管理</div><div class="proj-module-text">文件夹 + Saved Papers 双层组织，支持筛选、按日期排序、网格/列表视图切换与一键建夹。</div></div>
+              <div class="proj-module"><div class="proj-module-title">🧩 Library Spaces & Connections</div><div class="proj-module-text">按研究专题组织论文合集，用 Connections 在内容间建立关联，沉淀个人知识网络。</div></div>
+              <div class="proj-module"><div class="proj-module-title">📖 集成 PDF 阅读器</div><div class="proj-module-text">缩放、全文搜索、批注、高亮、协作笔记五大能力，告别在浏览器与笔记软件间来回切换。</div></div>
+              <div class="proj-module"><div class="proj-module-title">📝 条目级笔记体系</div><div class="proj-module-text">每篇论文可挂载多条笔记，列表内直接展开查看，阅读心得与文献本体不分离。</div></div>
+            </div>
+            <div class="proj-tech">
+              <span class="proj-tech-tag">PDF阅读器</span><span class="proj-tech-tag">批注高亮</span><span class="proj-tech-tag">知识管理</span><span class="proj-tech-tag">笔记系统</span><span class="proj-tech-tag">内容关联</span>
+            </div>
+          </div>
+        </div>
+        <!-- Feature 3: Groups & Writing -->
+        <div class="proj-card" onclick="toggleProj(this)">
+          <div class="proj-card-head">
+            <div class="proj-card-emoji" style="background:rgba(167,139,250,0.1)">👥</div>
+            <div class="proj-card-info">
+              <div class="proj-card-title">协作研究与学术写作（Groups · Writing）</div>
+              <div class="proj-card-tags">
+                <span class="proj-card-tag" style="background:rgba(167,139,250,0.1);color:var(--purple)">协作研究</span>
+                <span class="proj-card-tag" style="background:rgba(255,209,102,0.15);color:#B8860B">学术写作</span>
+              </div>
+            </div>
+            <div class="proj-card-arrow">⌄</div>
+          </div>
+          <div class="proj-body">
+            <div class="proj-bg">科研不是一个人的战斗：Groups 支持研究小组内分享论文、讨论发现、共建协作笔记；Writing 模块让检索、阅读、讨论的成果直接沉淀为学术产出，完成科研闭环的最后一公里。</div>
+            <div class="proj-metrics">
+              <div class="proj-metric"><div class="proj-metric-n">6大</div><div class="proj-metric-l">功能模块闭环</div></div>
+              <div class="proj-metric"><div class="proj-metric-n">多人</div><div class="proj-metric-l">小组协同研究</div></div>
+              <div class="proj-metric"><div class="proj-metric-n">全流程</div><div class="proj-metric-l">检索→写作</div></div>
+              <div class="proj-metric"><div class="proj-metric-n">免费版</div><div class="proj-metric-l">永久可用</div></div>
+            </div>
+            <div class="proj-modules-grid">
+              <div class="proj-module"><div class="proj-module-title">👥 研究小组协作</div><div class="proj-module-text">小组内分享论文、围绕研究发现展开讨论、共同维护协作笔记，让团队研究进展同频。</div></div>
+              <div class="proj-module"><div class="proj-module-title">✍️ Writing 写作模块</div><div class="proj-module-text">阅读批注与讨论成果可直接服务于写作，从文献输入到学术输出无缝衔接。</div></div>
+              <div class="proj-module"><div class="proj-module-title">🌓 体验细节打磨</div><div class="proj-module-text">深色模式、全局搜索、响应式布局，Free Forever Plan 降低使用门槛。</div></div>
+              <div class="proj-module"><div class="proj-module-title">🧭 产品方法论实践</div><div class="proj-module-text">作为产品经理独立完成定位、交互、功能优先级与增长路径设计的完整实战。</div></div>
+            </div>
+            <div class="proj-tech">
+              <span class="proj-tech-tag">协作研究</span><span class="proj-tech-tag">学术写作</span><span class="proj-tech-tag">社区讨论</span><span class="proj-tech-tag">产品设计</span><span class="proj-tech-tag">0→1独立开发</span>
+            </div>
+          </div>
+        </div>
+      </div>
+        </div>
+
+        <!-- TOEFL -->
+        <div class="pf-panel" id="pf-panel-1">
+          <div class="exp-header" style="background:linear-gradient(135deg,#1B3A6B,#3B6BB5)">
+        <div class="exp-header-company">🎤 新托福口语模考 · TOEFL Speaking Mock Test</div>
+        <div class="exp-header-meta">
+          <span>🌐 toefl.jerryz.com.cn</span>
+          <span>🧑‍💻 独立设计 · 独立开发</span>
+          <span>🎯 为 2026 新托福改革打造</span>
+        </div>
+      </div>
+      <div class="exp-highlights">
+        <div class="exp-highlight"><span class="exp-highlight-icon">✅</span>抢先复刻 2026 新托福口语改革题型：8 分钟考试时长、零准备时间，Listen & Repeat 听并复述 + 模拟面试双 Part，考试流程与正式考试完全一致。</div>
+        <div class="exp-highlight"><span class="exp-highlight-icon">✅</span>AI 自动评分参考官方评分标准：听并复述逐词对比标注（正确/缺失/错误），模拟面试从批判性思维、流利度、发音、语法四个维度打分并生成总体反馈。</div>
+        <div class="exp-highlight"><span class="exp-highlight-icon">✅</span>AI 生成场景化原创题目摆脱题荒；成绩按官方 0-6 分制并映射 CEFR 等级（如 B2 Upper Intermediate），支持中英双语界面与历史成绩回看。</div>
+      </div>
+      <div class="proj-section-label"><span>🖼️ 产品界面展示（点击图片放大）</span></div>
+      <div class="pf-gallery pf-3col">
+        <div class="pf-shot" onclick="openLightbox(this)">
+          <img src="images/toefl-home.jpg" alt="新托福口语模考 主页与成绩报告" loading="lazy">
+          <div class="pf-shot-cap">🏠 模考主页 & 成绩报告<em>Full Mock / 单 Part 练习 · 0-6 分制 + CEFR 等级映射</em></div>
+        </div>
+        <div class="pf-shot" onclick="openLightbox(this)">
+          <img src="images/toefl-scoring.jpg" alt="新托福口语模考 AI 自动评分" loading="lazy">
+          <div class="pf-shot-cap">🤖 AI 自动评分<em>逐词对比 · 语音转写 · 四维评分与总体反馈</em></div>
+        </div>
+        <div class="pf-shot" onclick="openLightbox(this)">
+          <img src="images/toefl-exam.jpg" alt="新托福口语模考 AI 生成原创题目" loading="lazy">
+          <div class="pf-shot-cap">✨ AI 生成原创题目<em>场景化出题 · 全真考试流程 · 即时录音倒计时</em></div>
+        </div>
+      </div>
+      <div class="proj-section-label"><span>🗂️ 功能详情（点击展开）</span></div>
+      <div class="proj-cards-list">
+        <!-- TOEFL Feature 1: Mock Exam Engine -->
+        <div class="proj-card" onclick="toggleProj(this)">
+          <div class="proj-card-head">
+            <div class="proj-card-emoji" style="background:rgba(27,58,107,0.08)">🎧</div>
+            <div class="proj-card-info">
+              <div class="proj-card-title">全真模考引擎（2026 Reform Format）</div>
+              <div class="proj-card-tags">
+                <span class="proj-card-tag" style="background:rgba(69,183,209,0.1);color:var(--blue2)">语音交互</span>
+                <span class="proj-card-tag" style="background:rgba(255,209,102,0.15);color:#B8860B">模考系统</span>
+              </div>
+            </div>
+            <div class="proj-card-arrow">⌄</div>
+          </div>
+          <div class="proj-body">
+            <div class="proj-bg">完整还原 2026 新托福口语改革的考试体验：8 分钟时长、零准备时间，支持 Full Mock Test 全真模考与 Part 1 / Part 2 单项练习，Speak Now 即时录音、倒计时、提前结束、进度条等细节与正式考试流程完全一致。</div>
+            <div class="proj-metrics">
+              <div class="proj-metric"><div class="proj-metric-n">8分钟</div><div class="proj-metric-l">全真考试时长</div></div>
+              <div class="proj-metric"><div class="proj-metric-n">0秒</div><div class="proj-metric-l">准备时间还原</div></div>
+              <div class="proj-metric"><div class="proj-metric-n">2大</div><div class="proj-metric-l">题型 Part 1+2</div></div>
+              <div class="proj-metric"><div class="proj-metric-n">11题</div><div class="proj-metric-l">单场考试题量</div></div>
+            </div>
+            <div class="proj-modules-grid">
+              <div class="proj-module"><div class="proj-module-title">🎧 Listen & Repeat 听并复述</div><div class="proj-module-text">7 句逐句复述、难度递增、句毕即录，考察语音环路容量与瞬时回忆能力。</div></div>
+              <div class="proj-module"><div class="proj-module-title">🎙️ 模拟面试</div><div class="proj-module-text">高压零准备场景问答，评估真实语境下的语用能力与话语组织架构。</div></div>
+              <div class="proj-module"><div class="proj-module-title">⏱️ 全真考试流程</div><div class="proj-module-text">Speak Now 即时录音、Time Remaining 倒计时、Finish Early、答题进度条，全程复刻正式考试。</div></div>
+              <div class="proj-module"><div class="proj-module-title">📂 练习历史与双语界面</div><div class="proj-module-text">View History 历史成绩回看，中英双语一键切换，移动端全适配。</div></div>
+            </div>
+            <div class="proj-tech">
+              <span class="proj-tech-tag">语音录制</span><span class="proj-tech-tag">模考流程设计</span><span class="proj-tech-tag">双语界面</span><span class="proj-tech-tag">移动端适配</span>
+            </div>
+          </div>
+        </div>
+        <!-- TOEFL Feature 2: AI Scoring & Question Generation -->
+        <div class="proj-card" onclick="toggleProj(this)">
+          <div class="proj-card-head">
+            <div class="proj-card-emoji" style="background:rgba(255,107,53,0.1)">🤖</div>
+            <div class="proj-card-info">
+              <div class="proj-card-title">AI 评分与 AI 出题体系</div>
+              <div class="proj-card-tags">
+                <span class="proj-card-tag" style="background:rgba(255,107,53,0.1);color:var(--orange)">AI评分</span>
+                <span class="proj-card-tag" style="background:rgba(167,139,250,0.1);color:var(--purple)">AIGC题库</span>
+              </div>
+            </div>
+            <div class="proj-card-arrow">⌄</div>
+          </div>
+          <div class="proj-body">
+            <div class="proj-bg">评分参考托福官方评分标准：听并复述先语音转写再逐词对比，正确/缺失/错误逐一标注；模拟面试按四维 Rubric 打分并生成中文总体反馈。题目由 AI 围绕机场安检等真实场景持续生成，海量原创、难度递增，彻底摆脱题荒。</div>
+            <div class="proj-metrics">
+              <div class="proj-metric"><div class="proj-metric-n">0-6分</div><div class="proj-metric-l">官方分制映射</div></div>
+              <div class="proj-metric"><div class="proj-metric-n">4维</div><div class="proj-metric-l">面试评分Rubric</div></div>
+              <div class="proj-metric"><div class="proj-metric-n">逐词</div><div class="proj-metric-l">复述精准对比</div></div>
+              <div class="proj-metric"><div class="proj-metric-n">CEFR</div><div class="proj-metric-l">等级映射（B2等）</div></div>
+            </div>
+            <div class="proj-modules-grid">
+              <div class="proj-module"><div class="proj-module-title">📝 语音转写与逐词对比</div><div class="proj-module-text">回答自动转写为文本，与原文逐词比对，正确/缺失/错误三色标注，得分一目了然。</div></div>
+              <div class="proj-module"><div class="proj-module-title">🎯 四维评分 Rubric</div><div class="proj-module-text">Critical Thinking / Delivery & Fluency / Pronunciation / Language & Grammar 分项打分，对齐官方标准。</div></div>
+              <div class="proj-module"><div class="proj-module-title">💬 总体反馈生成</div><div class="proj-module-text">AI 生成针对性中文点评，指出优势与改进方向，让每次练习都有可执行的提升路径。</div></div>
+              <div class="proj-module"><div class="proj-module-title">✨ AI 场景化出题</div><div class="proj-module-text">围绕 Airport Security Check 等真实场景生成原创题目，题量无上限且贴合考试难度曲线。</div></div>
+            </div>
+            <div class="proj-tech">
+              <span class="proj-tech-tag">LLM</span><span class="proj-tech-tag">语音识别</span><span class="proj-tech-tag">Prompt Engineering</span><span class="proj-tech-tag">评分Rubric设计</span><span class="proj-tech-tag">AIGC</span>
+            </div>
+          </div>
+        </div>
+      </div>
+        </div>
+
+        <!-- Muse -->
+        <div class="pf-panel" id="pf-panel-2">
+          <div class="exp-header" style="background:linear-gradient(135deg,#2E2A80,#5B54D6)">
+            <div class="exp-header-company">👗 Muse · AI 虚拟衣橱与穿搭造型师</div>
+            <div class="exp-header-meta">
+              <span>📱 移动端 AI 应用</span>
+              <span>🧑‍💻 独立设计 · 独立开发</span>
+              <span>✨ AIGC 虚拟试穿</span>
+            </div>
+          </div>
+          <div class="exp-highlights">
+            <div class="exp-highlight"><span class="exp-highlight-icon">✅</span>Archive 数字衣橱：上传单品自动归类（Top / Bottom / Dress / Shoes），把真实衣橱搬进手机统一管理。</div>
+            <div class="exp-highlight"><span class="exp-highlight-icon">✅</span>Curate AIGC 虚拟试穿：选中单品后，AI 以本人真实形象生成影棚级上身效果图（Studio Simple 等风格），买前搭配不再靠想象。</div>
+            <div class="exp-highlight"><span class="exp-highlight-icon">✅</span>AI 造型师：结合场合与气温（如 Work · 20-25°C）按搭配公式从衣橱选品，生成 Stylist Note 造型笔记与 Color Palette 配色分析。</div>
+          </div>
+          <div class="proj-section-label"><span>🖼️ 产品界面展示（点击图片放大）</span></div>
+          <div class="pf-gallery pf-3col pf-tall">
+            <div class="pf-shot" onclick="openLightbox(this)">
+              <img src="images/muse-archive.jpg" alt="Muse Archive 数字衣橱" loading="lazy">
+              <div class="pf-shot-cap">🗂️ Archive 数字衣橱<em>单品自动分类 · Top/Bottom/Dress/Shoes 统一管理</em></div>
+            </div>
+            <div class="pf-shot" onclick="openLightbox(this)">
+              <img src="images/muse-curate.jpg" alt="Muse Curate AIGC 虚拟试穿" loading="lazy">
+              <div class="pf-shot-cap">✨ Curate 虚拟试穿<em>本人形象 AIGC 上身效果 · 影棚风格生成</em></div>
+            </div>
+            <div class="pf-shot" onclick="openLightbox(this)">
+              <img src="images/muse-stylist.jpg" alt="Muse AI 造型师笔记" loading="lazy">
+              <div class="pf-shot-cap">📝 AI 造型师笔记<em>Stylist Note + Color Palette 专业解读</em></div>
+            </div>
+          </div>
+          <div class="proj-section-label"><span>🗂️ 功能详情（点击展开）</span></div>
+          <div class="proj-cards-list">
+            <div class="proj-card" onclick="toggleProj(this)">
+              <div class="proj-card-head">
+                <div class="proj-card-emoji" style="background:rgba(91,84,214,0.1)">👗</div>
+                <div class="proj-card-info">
+                  <div class="proj-card-title">数字衣橱与 AIGC 虚拟试穿</div>
+                  <div class="proj-card-tags">
+                    <span class="proj-card-tag" style="background:rgba(167,139,250,0.1);color:var(--purple)">AIGC</span>
+                    <span class="proj-card-tag" style="background:rgba(78,205,196,0.1);color:var(--blue)">虚拟试穿</span>
+                  </div>
+                </div>
+                <div class="proj-card-arrow">⌄</div>
+              </div>
+              <div class="proj-body">
+                <div class="proj-bg">Archive 数字衣橱统一管理真实单品，按品类自动归档；Curate 页选中单品后，AI 将用户本人形象与所选服饰合成影棚级上身效果图，并配以装饰画框与风格标签，让"这件衣服上身好不好看"在购买和出门前就有答案。</div>
+                <div class="proj-metrics">
+                  <div class="proj-metric"><div class="proj-metric-n">4类</div><div class="proj-metric-l">单品自动分类</div></div>
+                  <div class="proj-metric"><div class="proj-metric-n">真人</div><div class="proj-metric-l">本人形象生成</div></div>
+                  <div class="proj-metric"><div class="proj-metric-n">影棚级</div><div class="proj-metric-l">试穿效果质感</div></div>
+                  <div class="proj-metric"><div class="proj-metric-n">1键</div><div class="proj-metric-l">Reset 重新搭配</div></div>
+                </div>
+                <div class="proj-modules-grid">
+                  <div class="proj-module"><div class="proj-module-title">🗂️ Archive 单品档案</div><div class="proj-module-text">单品上传自动识别命名与分类（Top/Bottom/Dress/Shoes），数字衣橱一目了然。</div></div>
+                  <div class="proj-module"><div class="proj-module-title">✨ AIGC 上身效果图</div><div class="proj-module-text">本人形象 + 选中单品智能合成，Studio Simple 影棚风格，光影质感接近实拍。</div></div>
+                  <div class="proj-module"><div class="proj-module-title">🎨 风格化视觉呈现</div><div class="proj-module-text">新艺术风装饰画框 + 风格标签，把试穿图变成值得收藏的时尚大片。</div></div>
+                  <div class="proj-module"><div class="proj-module-title">🔄 灵活搭配交互</div><div class="proj-module-text">底部选品栏随时增删单品，Reset 一键重来，快速尝试多套组合。</div></div>
+                </div>
+                <div class="proj-tech">
+                  <span class="proj-tech-tag">AIGC</span><span class="proj-tech-tag">图像生成</span><span class="proj-tech-tag">虚拟试穿</span><span class="proj-tech-tag">图像识别</span><span class="proj-tech-tag">移动端设计</span>
+                </div>
+              </div>
+            </div>
+            <div class="proj-card" onclick="toggleProj(this)">
+              <div class="proj-card-head">
+                <div class="proj-card-emoji" style="background:rgba(255,209,102,0.15)">🧠</div>
+                <div class="proj-card-info">
+                  <div class="proj-card-title">AI 造型师推荐引擎</div>
+                  <div class="proj-card-tags">
+                    <span class="proj-card-tag" style="background:rgba(255,107,53,0.1);color:var(--orange)">LLM推荐</span>
+                    <span class="proj-card-tag" style="background:rgba(255,209,102,0.15);color:#B8860B">造型笔记</span>
+                  </div>
+                </div>
+                <div class="proj-card-arrow">⌄</div>
+              </div>
+              <div class="proj-body">
+                <div class="proj-bg">输入场合与天气，AI 依据结构化搭配公式（如 Formula B：Dress + Shoes）从用户衣橱中选品，并生成专业 Stylist Note：解释每件单品的选择理由、气温适配性，再从主色调与中性色锚定角度输出 Color Palette 配色分析，让每套穿搭都有专业依据。</div>
+                <div class="proj-metrics">
+                  <div class="proj-metric"><div class="proj-metric-n">双条件</div><div class="proj-metric-l">场合+气温感知</div></div>
+                  <div class="proj-metric"><div class="proj-metric-n">公式化</div><div class="proj-metric-l">Formula 搭配体系</div></div>
+                  <div class="proj-metric"><div class="proj-metric-n">2维</div><div class="proj-metric-l">笔记+配色分析</div></div>
+                  <div class="proj-metric"><div class="proj-metric-n">衣橱内</div><div class="proj-metric-l">真实单品推荐</div></div>
+                </div>
+                <div class="proj-modules-grid">
+                  <div class="proj-module"><div class="proj-module-title">📝 Stylist Note 造型笔记</div><div class="proj-module-text">逐件解释选品理由：场合气质、剪裁廓形、气温适配，像私人造型师一样有理有据。</div></div>
+                  <div class="proj-module"><div class="proj-module-title">🎨 Color Palette 配色分析</div><div class="proj-module-text">主色调定调 + 中性色锚定的专业配色逻辑解读，提升用户审美与信任感。</div></div>
+                  <div class="proj-module"><div class="proj-module-title">🧩 Formula 搭配公式</div><div class="proj-module-text">Dress+Shoes 等结构化组合公式约束生成结果，保证每套推荐完整可穿。</div></div>
+                  <div class="proj-module"><div class="proj-module-title">🌡️ 场景感知推荐</div><div class="proj-module-text">Work 等场合 vibe × 20-25°C 温度区间双条件驱动，推荐贴合真实生活场景。</div></div>
+                </div>
+                <div class="proj-tech">
+                  <span class="proj-tech-tag">LLM</span><span class="proj-tech-tag">Prompt Engineering</span><span class="proj-tech-tag">推荐策略</span><span class="proj-tech-tag">多模态AI</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Todo App -->
+        <div class="pf-panel" id="pf-panel-3">
+          <div class="exp-header" style="background:linear-gradient(135deg,#0891B2,#34C8E8)">
+            <div class="exp-header-company">🐟 萌宠养成待办 · 游戏化任务管理 App</div>
+            <div class="exp-header-meta">
+              <span>📱 移动端应用</span>
+              <span>🧑‍💻 独立设计 · 独立开发</span>
+              <span>🎮 游戏化习惯养成</span>
+            </div>
+          </div>
+          <div class="exp-highlights">
+            <div class="exp-highlight"><span class="exp-highlight-icon">✅</span>把枯燥的待办变成宠物养成游戏：每个任务绑定一只萌宠（小鱼、恐龙蛋等主题皮肤），完成打卡收获奖杯成就，让习惯坚持更有动力。</div>
+            <div class="exp-highlight"><span class="exp-highlight-icon">✅</span>今日时间轴视图：周历 + 逐小时时间轴排布任务，支持子任务清单拆解（如 AI 绘画练习拆为 Midjourney / ComfyUI / Lora / Flux 四步）。</div>
+            <div class="exp-highlight"><span class="exp-highlight-icon">✅</span>艾森豪威尔四象限：任务按重要 × 紧急自动归类（优先解决 / 制定计划去做 / 有空再做 / 交给别人做），时间管理方法论产品化。</div>
+          </div>
+          <div class="proj-section-label"><span>🖼️ 产品界面展示（点击图片放大）</span></div>
+          <div class="pf-gallery pf-3col pf-tall">
+            <div class="pf-shot" onclick="openLightbox(this)">
+              <img src="images/todo-list.jpg" alt="萌宠养成待办 任务清单" loading="lazy">
+              <div class="pf-shot-cap">🐟 萌宠任务清单<em>每日/每周循环任务 · 奖杯成就 · 插画主题壁纸</em></div>
+            </div>
+            <div class="pf-shot" onclick="openLightbox(this)">
+              <img src="images/todo-timeline.jpg" alt="萌宠养成待办 今日时间轴" loading="lazy">
+              <div class="pf-shot-cap">🗓️ 今日时间轴<em>周历 + 时间轴视图 · 子任务清单拆解 · 周规划</em></div>
+            </div>
+            <div class="pf-shot" onclick="openLightbox(this)">
+              <img src="images/todo-matrix.jpg" alt="萌宠养成待办 四象限视图" loading="lazy">
+              <div class="pf-shot-cap">🧭 四象限视图<em>重要 × 紧急矩阵归类 · 已完成自动划线沉淀</em></div>
+            </div>
+          </div>
+          <div class="proj-section-label"><span>🗂️ 功能详情（点击展开）</span></div>
+          <div class="proj-cards-list">
+            <div class="proj-card" onclick="toggleProj(this)">
+              <div class="proj-card-head">
+                <div class="proj-card-emoji" style="background:rgba(8,145,178,0.08)">🎮</div>
+                <div class="proj-card-info">
+                  <div class="proj-card-title">游戏化习惯养成体系</div>
+                  <div class="proj-card-tags">
+                    <span class="proj-card-tag" style="background:rgba(69,183,209,0.1);color:var(--blue2)">游戏化设计</span>
+                    <span class="proj-card-tag" style="background:rgba(255,209,102,0.15);color:#B8860B">习惯养成</span>
+                  </div>
+                </div>
+                <div class="proj-card-arrow">⌄</div>
+              </div>
+              <div class="proj-body">
+                <div class="proj-bg">用"养成"对抗"拖延"：每个任务绑定一只萌宠伙伴，小鱼、恐龙蛋等多套主题皮肤搭配手绘插画壁纸；完成任务收获奖杯与成就标记，已完成列表持续沉淀，把坚持的每一天都变得可见、可爱、可积累。</div>
+                <div class="proj-metrics">
+                  <div class="proj-metric"><div class="proj-metric-n">萌宠</div><div class="proj-metric-l">任务养成陪伴</div></div>
+                  <div class="proj-metric"><div class="proj-metric-n">多套</div><div class="proj-metric-l">主题皮肤壁纸</div></div>
+                  <div class="proj-metric"><div class="proj-metric-n">每天/周</div><div class="proj-metric-l">循环任务规则</div></div>
+                  <div class="proj-metric"><div class="proj-metric-n">奖杯</div><div class="proj-metric-l">成就激励体系</div></div>
+                </div>
+                <div class="proj-modules-grid">
+                  <div class="proj-module"><div class="proj-module-title">🐟 萌宠绑定与主题皮肤</div><div class="proj-module-text">每个任务一只专属萌宠，小鱼/恐龙蛋等多主题可换，插画壁纸营造治愈氛围。</div></div>
+                  <div class="proj-module"><div class="proj-module-title">🔁 循环任务与提醒</div><div class="proj-module-text">每天/每周重复规则 + 定时提醒（如今天 22:00），习惯类任务一次设置长期生效。</div></div>
+                  <div class="proj-module"><div class="proj-module-title">🏆 成就与优先级标记</div><div class="proj-module-text">奖杯（重要）与闪电（紧急）双标记，书签收藏重点任务，完成即刻正反馈。</div></div>
+                  <div class="proj-module"><div class="proj-module-title">📜 已完成列表沉淀</div><div class="proj-module-text">完成任务自动划线归档、可收起展开，积累的成就感看得见。</div></div>
+                </div>
+                <div class="proj-tech">
+                  <span class="proj-tech-tag">游戏化设计</span><span class="proj-tech-tag">习惯养成</span><span class="proj-tech-tag">移动端UI</span><span class="proj-tech-tag">插画视觉</span>
+                </div>
+              </div>
+            </div>
+            <div class="proj-card" onclick="toggleProj(this)">
+              <div class="proj-card-head">
+                <div class="proj-card-emoji" style="background:rgba(107,203,119,0.1)">🗓️</div>
+                <div class="proj-card-info">
+                  <div class="proj-card-title">多视图任务管理引擎</div>
+                  <div class="proj-card-tags">
+                    <span class="proj-card-tag" style="background:rgba(107,203,119,0.1);color:var(--green)">时间管理</span>
+                    <span class="proj-card-tag" style="background:rgba(167,139,250,0.1);color:var(--purple)">四象限</span>
+                  </div>
+                </div>
+                <div class="proj-card-arrow">⌄</div>
+              </div>
+              <div class="proj-body">
+                <div class="proj-bg">一份任务，三种视角：清单视图快速录入管理，今日时间轴按小时排布日程并连线任务时段，艾森豪威尔四象限按重要 × 紧急自动归类，把经典时间管理方法论做成了人人可用的产品功能。</div>
+                <div class="proj-metrics">
+                  <div class="proj-metric"><div class="proj-metric-n">3种</div><div class="proj-metric-l">任务视图切换</div></div>
+                  <div class="proj-metric"><div class="proj-metric-n">24h</div><div class="proj-metric-l">全天时间轴排布</div></div>
+                  <div class="proj-metric"><div class="proj-metric-n">4象限</div><div class="proj-metric-l">重要×紧急归类</div></div>
+                  <div class="proj-metric"><div class="proj-metric-n">7天</div><div class="proj-metric-l">周历规划一览</div></div>
+                </div>
+                <div class="proj-modules-grid">
+                  <div class="proj-module"><div class="proj-module-title">🗓️ 今日时间轴</div><div class="proj-module-text">7:00-24:00 逐小时排布，任务时段彩色连线标注，今天该做什么一目了然。</div></div>
+                  <div class="proj-module"><div class="proj-module-title">✅ 子任务清单拆解</div><div class="proj-module-text">大任务拆解为可勾选的子步骤（如 AI 绘画练习的四个工具练习），推进有路径。</div></div>
+                  <div class="proj-module"><div class="proj-module-title">🧭 艾森豪威尔矩阵</div><div class="proj-module-text">重要×紧急四象限自动归类，配"优先解决/制定计划/有空再做/交给别人"行动指引。</div></div>
+                  <div class="proj-module"><div class="proj-module-title">📅 周历与周规划</div><div class="proj-module-text">周视图日期栏带任务密度圆点提示，周规划模式统筹一周安排。</div></div>
+                </div>
+                <div class="proj-tech">
+                  <span class="proj-tech-tag">时间管理方法论</span><span class="proj-tech-tag">多视图交互</span><span class="proj-tech-tag">任务调度</span><span class="proj-tech-tag">产品设计</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+    </div>
+  </div>
+</section>
+
 <!-- EDUCATION -->
 <section id="education">
   <div class="container">
@@ -1233,6 +1841,10 @@ footer {
   </div>
 </footer>
 
+<div class="pf-lightbox" id="pfLightbox" onclick="this.classList.remove('show')">
+  <img id="pfLightboxImg" src="" alt="产品界面大图">
+</div>
+
 <script>
 // ── SCROLL REVEAL ──
 const obs = new IntersectionObserver(entries => {
@@ -1261,12 +1873,31 @@ document.querySelectorAll('.skill-card').forEach(el => barObs.observe(el));
 // ── TIMELINE SWITCH ──
 document.querySelectorAll('.tl-item').forEach(item => {
   item.addEventListener('click', () => {
-    document.querySelectorAll('.tl-item').forEach(t => t.classList.remove('active'));
-    document.querySelectorAll('.exp-detail').forEach(p => p.classList.remove('active'));
+    const scope = item.closest('section');
+    scope.querySelectorAll('.tl-item').forEach(t => t.classList.remove('active'));
+    scope.querySelectorAll('.exp-detail').forEach(p => p.classList.remove('active'));
     item.classList.add('active');
     const id = 'exp-' + item.dataset.exp;
     document.getElementById(id).classList.add('active');
   });
+});
+
+// ── PORTFOLIO WORK SWITCH ──
+function switchWork(tab, panelId) {
+  document.querySelectorAll('.pf-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.pf-panel').forEach(p => p.classList.remove('active'));
+  tab.classList.add('active');
+  document.getElementById(panelId).classList.add('active');
+}
+
+// ── PORTFOLIO LIGHTBOX ──
+function openLightbox(shot) {
+  const img = shot.querySelector('img');
+  document.getElementById('pfLightboxImg').src = img.src;
+  document.getElementById('pfLightbox').classList.add('show');
+}
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') document.getElementById('pfLightbox').classList.remove('show');
 });
 
 // ── PROJECT ACCORDION ──
@@ -1280,7 +1911,7 @@ function toggleProj(card) {
 
 // ── NAV ACTIVE ──
 window.addEventListener('scroll', () => {
-  const sections = ['home', 'advantages', 'experience', 'skills', 'education'];
+  const sections = ['home', 'advantages', 'experience', 'skills', 'portfolio', 'education'];
   let current = '';
   sections.forEach(id => {
     const el = document.getElementById(id);
